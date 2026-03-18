@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Select Theater</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#2e2e2e;
+color:white;
+padding:40px;
+}
+
+.movie-title{
+font-size:32px;
+margin-bottom:30px;
+}
+
+.theater{
+background:white;
+color:black;
+padding:20px;
+margin-bottom:20px;
+border-radius:10px;
+}
+
+.times button{
+margin:5px;
+padding:10px 15px;
+border:none;
+background:#e63946;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+.times button:hover{
+background:#c92f3b;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1 class="movie-title" id="movieName"></h1>
+
+<div class="theater">
+<h3>PVR Cinemas</h3>
+<div class="times">
+<button>10:00 AM</button>
+<button>1:30 PM</button>
+<button>7:00 PM</button>
+</div>
+</div>
+
+<div class="theater">
+<h3>INOX Multiplex</h3>
+<div class="times">
+<button>11:00 AM</button>
+<button>3:00 PM</button>
+<button>9:00 PM</button>
+</div>
+</div>
+
+<div class="theater">
+<h3>AMB Cinemas</h3>
+<div class="times">
+<button>12:00 PM</button>
+<button>4:30 PM</button>
+<button>10:00 PM</button>
+</div>
+</div>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+const movie = params.get("movie");
+
+document.getElementById("movieName").innerText =
+movie + " - Select Theater";
+
+</script>
+
+</body>
+</html>

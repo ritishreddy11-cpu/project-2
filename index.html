@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Recommended Movies</title>
+
+<style>
+body{
+font-family: Arial;
+background:#383636;
+margin:40px;
+}
+
+/* navbar */
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 30px;
+background:white;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+margin-bottom:30px;
+}
+
+/* nav links */
+.nav-links a{
+margin:0 15px;
+text-decoration:none;
+color:#333;
+font-weight:bold;
+}
+
+/* profile */
+.profile{
+position:relative;
+}
+
+.profile-icon{
+width:40px;
+height:40px;
+border-radius:50%;
+cursor:pointer;
+}
+
+/* dropdown */
+.dropdown{
+position:absolute;
+top:50px;
+right:0;
+background:white;
+width:150px;
+box-shadow:0 5px 20px rgba(0,0,0,0.15);
+border-radius:8px;
+display:none;
+flex-direction:column;
+}
+
+.dropdown a{
+padding:10px;
+text-decoration:none;
+color:#333;
+border-bottom:1px solid #eee;
+}
+
+.dropdown a:hover{
+background:#f5f5f5;
+}
+
+
+
+/* header */
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+color:white;
+}
+
+.see-all{
+color:#ff4d6d;
+text-decoration:none;
+font-weight:bold;
+}
+
+/* GRID layout (important change) */
+.movies{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:25px;
+}
+
+/* movie card (updated to match second design) */
+.movie-card{
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+transition:0.3s;
+cursor:pointer;
+}
+
+.movie-card:hover{
+transform:scale(1.05);
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* image */
+.movie-card img{
+width:100%;
+height:300px;
+object-fit:cover;
+}
+
+/* rating */
+.rating{
+background:black;
+color:rgb(0, 0, 0);
+padding:6px;
+font-size:14px;
+}
+
+/* info */
+.movie-info{
+padding:10px;
+}
+
+.movie-title{
+font-weight:bold;
+margin-bottom:5px;
+}
+
+.genre{
+color:gray;
+font-size:14px;
+}
+
+
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+<h2>Recommended Movies</h2>
+<a class="see-all" href="project2secpage.html">See All ›</a>
+</div>
+<div class="navbar">
+
+<div class="logo">
+<h2>BookMyShow</h2>
+</div>
+<div class="profile">
+
+<img src="japan-background-digital-art.jpg" class="profile-icon" id="profileIcon">
+
+<div class="dropdown" id="dropdownMenu">
+<a href="#">My Profile</a>
+<a href="#">My Bookings</a>
+<a href="#">Settings</a>
+<a href="#">Logout</a>
+</div>
+
+</div>
+<div class="nav-links">
+<a href="#">Home</a>
+<a href="#">Movies</a>
+<a href="#">Events</a>
+</div>
+
+<div class="profile">
+
+<img src="japan-background-digital-art.jpg" class="profile-icon">
+
+<div class="dropdown">
+<a href="#">My Profile</a>
+<a href="#">My Bookings</a>
+<a href="#">Settings</a>
+<a href="#">Logout</a>
+</div>
+
+</div>
+
+</div>
+<div class="movies">
+
+<div class="movie-card">
+<img src="image copy 2.png">
+<div class="rating">⭐ 9.5/10 4.1K Votes</div>
+<div class="movie-info">
+<div class="movie-title">Mrithyunjay</div>
+<div class="genre">Action / Thriller</div>
+</div>
+</div>
+
+<div class="movie-card">
+<img src="image copy 3.png">
+<div class="rating">⭐ 8.9/10 10K Votes</div>
+<div class="movie-info">
+<div class="movie-title">Vishnu Vinyasam</div>
+<div class="genre">Comedy / Drama</div>
+</div>
+</div>
+
+<div class="movie-card">
+<img src="image copy 17.png">
+<div class="rating">⭐ 8.8/10 490 Votes</div>
+<div class="movie-info">
+<div class="movie-title">Sampradayini</div>
+<div class="genre">Drama</div>
+</div>
+</div>
+
+<div class="movie-card">
+<img src="image copy 18.png">
+<div class="rating">⭐ 9.1/10 590 Votes</div>
+<div class="movie-info">
+<div class="movie-title">S Saraswathi</div>
+<div class="genre">Suspense / Thriller</div>
+</div>
+</div>
+
+<div class="movie-card">
+<img src="image copy 8.png">
+<div class="rating">⭐ 9.3/10 14K Votes</div>
+<div class="movie-info">
+<div class="movie-title">The Kerala Story 2</div>
+<div class="genre">Drama</div>
+</div>
+</div>
+
+</div>
+<script>
+const profileIcon = document.getElementById("profileIcon");
+const dropdown = document.getElementById("dropdownMenu");
+
+// Toggle dropdown on click
+profileIcon.addEventListener("click", function (e) {
+    e.stopPropagation();
+    dropdown.style.display =
+        dropdown.style.display === "flex" ? "none" : "flex";
+});
+
+// Close dropdown when clicking outside
+document.addEventListener("click", function () {
+    dropdown.style.display = "none";
+});
+</script>
+</body>
+</html>
